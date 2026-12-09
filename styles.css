@@ -1,0 +1,37 @@
+/* Regla 60-30-10: blanco, verde bosque y naranja oscuro. */
+:root {
+  --blanco: #ffffff;
+  --verde: #287347;
+  --naranja: #ac4c08;
+  --texto: #202820;
+  --borde: #c9d4cc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--blanco); color: var(--texto); font: 17px/1.55 Arial, sans-serif; }
+.header { background: var(--verde); color: white; text-align: center; padding: 24px 16px; }
+h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.2rem); }
+h2 { color: var(--verde); margin: 0 0 12px; }
+nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+nav a { color: white; border: 1px solid white; padding: 10px 14px; border-radius: 8px; text-decoration: none; }
+nav a[aria-current="page"] { background: white; color: var(--verde); font-weight: bold; }
+main { max-width: 720px; margin: auto; padding: 20px 16px 32px; }
+.demo { font-size: .88rem; background: #eff5f0; padding: 12px; border-left: 4px solid var(--verde); }
+.pantalla { padding: 16px 0; }
+form, .tarjeta { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--borde); border-radius: 12px; margin: 15px 0; }
+.tarjeta { background: #f4f8f4; }
+.tarjeta p, .tarjeta h3 { margin: 0; }
+label { font-weight: bold; }
+input:not([type="checkbox"]), select { width: 100%; padding: 12px; border: 1px solid #607766; border-radius: 8px; font: inherit; color: var(--texto); background: white; }
+button { min-height: 48px; padding: 12px; border: 0; border-radius: 8px; font: inherit; font-weight: bold; background: var(--naranja); color: white; cursor: pointer; }
+button.secundario { background: white; color: var(--verde); border: 1px solid var(--verde); }
+button:disabled { opacity: .6; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #165fbd; outline-offset: 3px; }
+.header :focus-visible { outline-color: #ffdb91; }
+.badge { color: var(--verde); font-size: .9rem; font-weight: bold; }
+.ilustracion { background: #dcebdd; text-align: center; font-size: 50px; border-radius: 8px; }
+[role="status"] { color: var(--verde); font-weight: bold; }
+details { padding: 12px; }
+summary { cursor: pointer; font-weight: bold; }
+footer { padding: 20px; text-align: center; background: var(--verde); color: white; }
+[hidden] { display: none !important; }
+@media (min-width: 600px) { .pantalla { padding: 24px; } }

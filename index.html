@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conecta Parques</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1>🌳 Conecta Parques</h1>
+    <p>Encuentra espacios y disfruta de tu ciudad.</p>
+    <nav aria-label="Segmentos">
+      <a href="#trabajadores">Reserva rápida</a>
+      <a href="#grupos">Plan grupal</a>
+      <a href="#guiada">Reserva guiada</a>
+    </nav>
+  </header>
+  <main>
+    <p class="demo">Prototipo académico. Datos, reservas y recomendaciones de IA simulados.</p>
+    <section id="trabajadores" class="pantalla" aria-labelledby="titulo1">
+      <h2 id="titulo1" tabindex="-1">Encuentra un espacio</h2>
+      <p>Selecciona tus preferencias para aprovechar tu tiempo libre.</p>
+      <form id="buscar">
+        <label for="actividad">Actividad</label>
+        <select id="actividad"><option>Fútbol</option><option>Caminata</option><option>Vóley</option></select>
+        <label for="distancia">Tiempo máximo de traslado</label>
+        <select id="distancia"><option value="10">10 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option></select>
+        <label for="hora">Horario</label>
+        <select id="hora"><option>18:00 - 20:00</option><option>16:00 - 18:00</option><option>08:00 - 10:00</option></select>
+        <button type="submit">Buscar / recomendar con IA</button>
+      </form>
+      <article class="tarjeta">
+        <span class="badge">✦ Recomendación de IA (simulada)</span>
+        <div class="ilustracion" aria-hidden="true">🌳</div>
+        <h3 id="parque1">Parque Central</h3>
+        <p id="detalle1">Fútbol · 10 min · 18:00 - 20:00</p>
+        <p id="motivo1">Sugerido por cercanía y horario elegido.</p>
+        <p id="estado1" role="status">Disponible</p>
+        <button id="reservar1">Reservar ahora</button>
+        <button id="rechazar1" class="secundario">Descartar sugerencia</button>
+        <button id="cancelar1" class="secundario" hidden>Cancelar reserva</button>
+      </article>
+    </section>
+    <section id="grupos" class="pantalla" aria-labelledby="titulo2">
+      <h2 id="titulo2" tabindex="-1">Planifica tu salida grupal</h2>
+      <form id="plan">
+        <label for="personas">Cantidad de integrantes</label>
+        <input id="personas" type="number" min="1" max="50" value="8" required>
+        <label for="presupuesto">Presupuesto máximo (S/)</label>
+        <input id="presupuesto" type="number" min="0" value="50" required>
+        <label><input id="acceso" type="checkbox" checked> Acceso para todas las edades</label>
+        <button type="submit">Obtener sugerencia de IA</button>
+      </form>
+      <article class="tarjeta">
+        <span class="badge">✦ Asistente IA (simulado)</span>
+        <h3 id="parque2">Parque Recreativo</h3>
+        <p id="detalle2">Capacidad: 15 personas · Costo: S/ 30 · Todas las edades</p>
+        <p id="estado2" role="status">Disponible. Verifica las condiciones antes de confirmar.</p>
+        <button id="reservar2">Confirmar reserva</button>
+        <button id="compartir" class="secundario">Generar enlace para compartir</button>
+        <label for="enlace" id="etiquetaEnlace" hidden>Enlace a esta interfaz</label>
+        <input id="enlace" readonly hidden>
+        <button id="cancelar2" class="secundario" hidden>Cancelar reserva</button>
+      </article>
+    </section>
+    <section id="guiada" class="pantalla" aria-labelledby="titulo3">
+      <h2 id="titulo3" tabindex="-1">Reserva fácilmente</h2>
+      <p id="paso">Paso 1 de 2: Elige un espacio.</p>
+      <div class="tarjeta">
+        <h3>🎙️ Asistente por voz (simulado)</h3>
+        <p>No se usa el micrófono. El botón demuestra una consulta de voz de ejemplo.</p>
+        <button id="voz">Simular búsqueda por voz</button>
+        <button id="manual" class="secundario">Continuar sin IA / corregir</button>
+        <p id="respuesta" role="status"></p>
+      </div>
+      <form id="guia">
+        <label for="espacio">Nombre del parque</label>
+        <select id="espacio"><option>Parque Central</option><option>Parque Recreativo</option><option>Parque del Sol</option></select>
+        <label for="turno">Horario</label>
+        <select id="turno"><option>16:00</option><option>18:00</option><option>08:00</option></select>
+        <button type="submit">Continuar</button>
+      </form>
+      <div id="revision" class="tarjeta" hidden>
+        <h3>Revisa tu reserva</h3>
+        <p id="resumen"></p>
+        <button id="confirmar3">Confirmar reserva</button>
+        <button id="volver3" class="secundario">Volver y corregir</button>
+      </div>
+      <p id="estado3" role="status"></p>
+      <button id="cancelar3" class="secundario">Cancelar / empezar de nuevo</button>
+      <details><summary>¿Necesitas ayuda?</summary><p>Elige un parque y horario, revisa los datos y confirma. Puedes cancelar en cualquier momento.</p></details>
+    </section>
+  </main>
+  <footer>Conecta Parques · Demostración de HCI</footer>
+</body>
+</html>
